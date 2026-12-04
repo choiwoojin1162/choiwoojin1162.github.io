@@ -19,8 +19,8 @@ export const siteConfig = {
     email: 'math.tutor.woojin@gmail.com',
     kakaoId: 'math.woojin',
     kakaoOpenChatUrl: 'https://open.kakao.com/o/somFxTCi',
-    consultHours: '매일 09:00 – 22:30 (주말 포함)',
-    lessonHours: '월–금 18:00 – 22:00',
+    consultHours: '매일 08:00 – 23:00 (주말 포함)',
+    lessonHours: '월–금 17:00 – 23:00',
     mode: '비대면 화상 수업 중심 (구글 미트 + 굿노트)',
   },
 
@@ -622,6 +622,6 @@ export const faqItems = [
   },
   {
     q: '수업 시간과 상담 시간은 언제인가요?',
-    a: '수업은 월요일~금요일 18:00~22:00에 진행합니다. 상담 연락은 주말을 포함해 매일 09:00~22:30에 가능합니다.',
+    a: '수업은 월요일~금요일 17:00~23:00 사이에 1회 2시간으로 진행합니다. 상담 연락은 주말을 포함해 매일 08:00~23:00에 가능합니다.',
   },
 ];
