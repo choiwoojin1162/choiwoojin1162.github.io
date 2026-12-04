@@ -1,0 +1,213 @@
+<!--
+  방향 C — 블랙 필름 (Black Film)
+  검은 지면 위에 흑백 필름처럼 처리한 사진, 하이라이트 원형 메뉴(실제 수치·섹션 바로가기), 스토리 패널형 후기. 포인트 색 없음.
+  팔레트: #0B0B0C (검정 지면) · #161618 (패널) · #2B2B2E (선) · #8E9196 (보조 글자, 사진 회색 계열) · #EDEBE6 (오프화이트)
+  폰트: Pretendard Variable (SIL OFL 1.1, jsDelivr) — 본문·제목 / IBM Plex Mono (SIL OFL 1.1, Google Fonts) — 숫자·날짜
+  문구·숫자 출처: website/src/data/site.ts
+-->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 C · 블랙 필름 — 수학 강사 최우진</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0B0B0C; --panel:#161618; --line:#2B2B2E; --dim:#8E9196; --fg:#EDEBE6;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --pad:20px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+/* 필름 입자: 아주 옅은 노이즈 한 겹 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{display:block;width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.num{font-family:var(--mono);font-weight:300;letter-spacing:-.04em}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:13px}
+.top b{font-weight:600}
+.top a{text-decoration:none;border:1px solid var(--fg);padding:6px 14px;font-weight:600}
+
+/* hero */
+.frame{margin:0 calc(var(--pad) * -1)}
+.frame img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.9)}
+.frame figcaption{display:flex;justify-content:space-between;padding:8px var(--pad) 0;font-family:var(--mono);font-size:11px;color:var(--dim)}
+h1{font-size:clamp(31px,8.6vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.04em;margin-top:30px;text-wrap:balance}
+.lede{margin-top:16px;color:#B5B7BA;max-width:32em}
+
+/* highlight rings: 실제 수치·섹션 바로가기 */
+.rings{display:flex;gap:18px;margin:30px calc(var(--pad) * -1) 0;padding:0 var(--pad) 4px;overflow-x:auto;scrollbar-width:none}
+.rings::-webkit-scrollbar{display:none}
+.rings a{flex:none;width:68px;text-align:center;text-decoration:none;font-size:12px;color:var(--dim)}
+.rings i{display:grid;place-items:center;width:68px;height:68px;border:1px solid var(--fg);border-radius:50%;padding:3px;margin-bottom:8px;font-style:normal;color:var(--fg);font-family:var(--mono);font-size:15px;letter-spacing:-.04em;overflow:hidden}
+.rings i img{border-radius:50%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.rings i.ko{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:0}
+
+section{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+h2{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.45;text-wrap:balance}
+.sub{margin-top:10px;color:var(--dim);font-size:14px}
+
+/* about + numbers */
+.about p{margin-top:14px;color:#B5B7BA}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-top:1px solid var(--line)}
+.stats div{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.stats div:nth-child(odd){border-right:1px solid var(--line);padding-right:14px}
+.stats div:nth-child(even){padding-left:16px}
+.stats b{display:block;font-family:var(--mono);font-weight:300;font-size:36px;line-height:1.1;letter-spacing:-.06em}
+.stats span{display:block;margin-top:10px;font-size:13px;font-weight:600}
+.stats small{display:block;font-size:12px;color:var(--dim);line-height:1.5;margin-top:2px}
+
+/* reviews as story panels */
+.strip{display:flex;gap:10px;margin:24px calc(var(--pad) * -1) 0;padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.story{flex:none;width:86%;scroll-snap-align:center;background:var(--panel);padding:16px 20px 22px;display:flex;flex-direction:column;min-height:480px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.bars i{height:2px;background:#3A3A3E}
+.bars i.on{background:var(--fg)}
+.story .who{margin-top:16px;font-size:12px;color:var(--dim)}
+.story .result{margin-top:22px;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.story blockquote{margin-top:16px;font-size:14px;line-height:1.85;color:#C6C7C9}
+.story time{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.more{display:inline-block;margin-top:18px;font-size:13px;color:var(--dim);text-underline-offset:4px}
+
+/* consult */
+.consult{padding-bottom:64px}
+.consult h2{font-size:38px;line-height:1.2}
+.consult p{margin-top:14px;color:#B5B7BA;max-width:30em}
+.btn{display:block;margin-top:26px;background:var(--fg);color:var(--bg);text-align:center;text-decoration:none;font-weight:700;padding:16px}
+.contact{list-style:none;padding:0;margin-top:28px;font-size:14px}
+.contact li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.contact li:last-child{border-bottom:1px solid var(--line)}
+.contact span{color:var(--dim)}
+.contact a{text-underline-offset:4px}
+
+@media (min-width:900px){
+  :root{--pad:56px}
+  body{font-size:16px}
+  .top{padding:24px 0;font-size:14px}
+  .hero{display:grid;grid-template-columns:1fr 400px 1fr;column-gap:56px;align-items:end;padding-top:24px}
+  .frame{margin:0;grid-column:2;grid-row:1}
+  .frame figcaption{padding:10px 0 0}
+  .say{grid-column:1;grid-row:1;padding-bottom:28px}
+  h1{font-size:clamp(44px,4.3vw,60px);line-height:1.22;margin-top:0}
+  .lede{margin-top:24px;font-size:17px;max-width:24em}
+  .hero .stats{grid-column:3;grid-row:1;grid-template-columns:1fr;margin:0 0 28px}
+  .hero .stats div{display:grid;grid-template-columns:150px 1fr;align-items:center;column-gap:16px;padding:16px 0 !important;border-right:0 !important}
+  .hero .stats b{font-size:34px;grid-row:1/3}
+  .hero .stats span{margin-top:0}
+  .rings{margin:48px 0 0;padding:0;gap:28px;justify-content:center}
+  section{margin-top:104px;padding-top:40px}
+  h2{font-size:30px}
+  .about{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .about p{margin-top:0;font-size:17px;line-height:1.85}
+  .about p + p{margin-top:18px}
+  .reviews{display:grid;grid-template-columns:320px 1fr;column-gap:56px}
+  .reviews .head{position:sticky;top:40px;align-self:start}
+  .strip{margin:0 calc(var(--pad) * -1) 0 0;padding:0 var(--pad) 0 0}
+  .story{width:420px;min-height:560px;padding:20px 28px 28px;scroll-snap-align:start}
+  .story .result{font-size:26px}
+  .story blockquote{font-size:15px}
+  .consult{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;padding-bottom:120px}
+  .consult h2{font-size:72px;letter-spacing:-.05em}
+  .btn{display:inline-block;padding:18px 40px}
+  .contact{margin-top:12px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>수학 강사 최우진</b>
+    <a href="#consult">상담 요청</a>
+  </header>
+
+  <div class="hero">
+    <figure class="frame">
+      <img src="../../public/images/profile-4x5.jpg" alt="수학 강사 최우진 프로필 사진" width="1080" height="1350">
+      <figcaption><span>최우진</span><span>비대면 1:1 · 수능 수학</span></figcaption>
+    </figure>
+
+    <div class="say">
+      <h1>생각의 순서와 행동의 이유를 교정합니다.</h1>
+      <p class="lede">공부를 열심히 했는데도 3~5등급에서 정체된 예비 고2·고2·고3·N수생을 위한 비대면 1:1 수능 수학 과외입니다.</p>
+    </div>
+
+    <div class="stats" id="numbers">
+      <div><b>상위 2%</b><span>김과외 Premium Class</span><small>전국 상위 2% 이내 선정</small></div>
+      <div><b>5.0</b><span>인증 리뷰 8건</span><small>네 항목 전원 만점</small></div>
+      <div><b>10건</b><span>김과외 정규 성사</span><small>외부 경력 5건 별도</small></div>
+      <div><b>80%</b><span>리뷰 등록률</span><small>정규 성사 대비 인증 리뷰 등록</small></div>
+    </div>
+  </div>
+
+  <nav class="rings" aria-label="바로가기">
+    <a href="#about"><i><img src="../../public/images/profile-square.jpg" alt=""></i>소개</a>
+    <a href="#numbers"><i>2%</i>숫자</a>
+    <a href="#reviews"><i>5.0</i>후기</a>
+    <a href="#consult"><i class="ko">상담</i>상담 요청</a>
+  </nav>
+
+  <section class="about" id="about">
+    <h2>『수학의 정석』 과목별 30회독, 수능 수학 4등급. 거기서 시작했습니다.</h2>
+    <div>
+      <p>지금 배우는 개념이 어떤 상황을 의미하는지, 왜 공식과 연결되는지 전체 큰 그림을 잡지 못한 채 양만 쌓았습니다. 이후 2년 공백 뒤 미적분 백분위 98(1등급)과 화학 만점을 받았고, 한양대학교 기계공학부에 수리논술로 최초 합격했습니다.</p>
+      <p>양을 늘리기 전에 방법과 목적, 생각의 순서부터 바로잡으면 적은 학습량으로도 성적이 바뀝니다. 3점 문항이든 22번 문항이든 순서는 같습니다. 목적 파악, 조건 분석, 공식 선택.</p>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="head">
+      <h2>김과외 인증 후기 8건, 평균 5.0</h2>
+      <p class="sub">전문성 · 강의력 · 준비성 · 시간 준수. 후기 원문 그대로입니다. 옆으로 넘겨 보세요.</p>
+      <a class="more" href="https://kimstudy.com/tutor/s/5bb888b9-b1a1-4cc0-98eb-6cdac0f45fcd?O3WRXJQK9E=B8882AQA1">김과외 프로필에서 8건 모두 보기</a>
+    </div>
+    <div class="strip">
+      <article class="story">
+        <div class="bars"><i class="on"></i><i></i><i></i></div>
+        <p class="who">학생 · 서울 고3 문과</p>
+        <p class="result">수업 4회 → 6월 모의고사 확통 부분 전 문항 정답</p>
+        <blockquote>중학교 때부터 5년 넘게 학원을 다녔는데도 맨날 6등급 언저리였던 학생이에요… 근데 딱 4번 수업하면서 그 버릇이 고쳐졌어요. 선생님은 그냥 문제 풀이를 보여주시는 게 아니라 문제를 딱 마주했을 때 어디서부터 어떻게 접근해야 하는지, 그리고 문제 속 조건들을 개념이랑 공식에 어떤 식으로 적용해야 하는지 그 방법을 직관적으로 알려주셨어요. 그렇게 배우고 나니까 학원에 다닐 때 손도 못 대던 확률과 통계 4점짜리 문제 대부분을 제 힘으로 풀었어요.</blockquote>
+        <time datetime="2026-05-26">2026.05.26</time>
+      </article>
+      <article class="story">
+        <div class="bars"><i class="on"></i><i class="on"></i><i></i></div>
+        <p class="who">학부모 · 경기 고1 이과</p>
+        <p class="result">전교 70등 → 35등 (1등급 목전)</p>
+        <blockquote>체험 강의부터 세심한 모습을 보여주셨고, 아이의 학업 성취도와 성향을 기반으로 맞춤형 지도를 해주시고 수업준비도 탄탄히 해주십니다. 매 수업 후기를 준비상태, 성취도, 이후 계획을 포함하여 작성해주시고 관리를 체계적으로 받고 있습니다. 덕분에 수학 전교석차가 30위 가까이 상승하였고, 1등급 목전까지 올라왔습니다.</blockquote>
+        <time datetime="2026-10-05">2026.10.05</time>
+      </article>
+      <article class="story">
+        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <p class="who">학생 · 세종 고3 문과</p>
+        <p class="result">3주 만에 수학 · 탐구 각 1등급 상승</p>
+        <blockquote>단순히 공부 계획만 짜주시는 것이 아니라 동기부여와 감정 관리부터 학습 방법과 복습 방법 그리고 시험장 대비까지 정시에 필요한 모든 것을 코칭해주십니다. 수험 생활의 불안감이 사라졌고 매일 주어진 계획에만 집중할 수 있게 되었습니다.</blockquote>
+        <time datetime="2026-05-08">2026.05.08</time>
+      </article>
+    </div>
+  </section>
+
+  <section class="consult" id="consult">
+    <div>
+      <h2>상담 요청</h2>
+      <p>시범 과외를 거치거나 전화 상담만으로 바로 수업을 시작하는 것도 가능합니다. 시범 과외는 1시간 30,000원이며, 정규 수학 또는 AI 4주 플랜 등록 시 전액 환급됩니다.</p>
+      <a class="btn" href="https://open.kakao.com/o/somFxTCi">카카오톡 오픈채팅으로 상담 요청</a>
+    </div>
+    <ul class="contact">
+      <li><span>전화</span><a href="tel:010-2579-1162">010-2579-1162</a></li>
+      <li><span>카카오톡 ID</span>math.woojin</li>
+      <li><span>이메일</span><a href="mailto:math.tutor.woojin@gmail.com">math.tutor.woojin@gmail.com</a></li>
+      <li><span>상담 시간</span>매일 09:00 – 22:30 (주말 포함)</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

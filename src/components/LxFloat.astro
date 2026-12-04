@@ -1,0 +1,432 @@
+---
+// Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450
+// 맨 위로 + 상담 버튼: '맨 위로' 버튼은 읽은 만큼 링이 차고, 누르면 화살표가 위로 튀어 오른다.
+// 말풍선 버튼은 누르면 그 자리에서 작은 상담 창으로 부풀어 오르고, 닫으면 다시 동그란 버튼으로 줄어든다.
+// 이식 메모: 링을 실제 페이지 스크롤에 연결하고 누르면 실제로 맨 위로 이동. 상담 창은 가짜 채팅(메시지 입력 · '온라인' 점) 대신
+// 실제 연락 방법 세 가지(카카오톡 오픈채팅 · 전화 · 문자) 링크로 바꿈. 모바일에서는 하단 '상담 요청' 바가 있어 말풍선 버튼은 숨기고 '맨 위로'만 둔다.
+import { siteConfig } from '../data/site';
+
+const c = siteConfig.contact;
+const hasOpenChat = c.kakaoOpenChatUrl.trim().length > 0;
+---
+
+<!-- Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450 -->
+<div class="ux u450">
+  <button type="button" class="u450-top is-hide" aria-label="맨 위로">
+    <svg class="rg" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="tr" cx="22" cy="22" r="19.5"></circle>
+      <circle class="pr" cx="22" cy="22" r="19.5"></circle>
+    </svg>
+    <svg class="ar" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14.5V4M4.5 8 9 3.5 13.5 8"></path></svg>
+  </button>
+  <div class="u450-fab">
+    <button type="button" class="u450-open" aria-label="상담 방법 열기" aria-expanded="false">
+      <svg viewBox="0 0 26 26" aria-hidden="true">
+        <path
+          d="M13 3.5c5.8 0 10.5 3.9 10.5 8.8s-4.7 8.8-10.5 8.8c-1.2 0-2.4-.2-3.5-.5L4.6 22.4l1.3-4.3C4 16.5 2.5 14.5 2.5 12.3 2.5 7.4 7.2 3.5 13 3.5z"
+        ></path>
+        <circle cx="8.6" cy="12.4" r="1.4"></circle>
+        <circle cx="13" cy="12.4" r="1.4"></circle>
+        <circle cx="17.4" cy="12.4" r="1.4"></circle>
+      </svg>
+    </button>
+    <div class="u450-p" role="dialog" aria-label="상담 요청">
+      <div class="u450-hd" style="--i:0">
+        <div>
+          <b>상담 요청</b>
+          <span>{c.consultHours}</span>
+        </div>
+        <button type="button" class="u450-x" aria-label="상담 창 닫기">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"></path></svg>
+        </button>
+      </div>
+      <div class="u450-msgs" style="--i:1">
+        {
+          hasOpenChat && (
+            <a class="u450-bb is-me" href={c.kakaoOpenChatUrl} target="_blank" rel="noopener noreferrer">
+              카카오톡 오픈채팅 ↗
+            </a>
+          )
+        }
+        <a class="u450-bb" href={`tel:${c.phone}`}>전화 {c.phone}</a>
+        <a class="u450-bb" href={`sms:${c.phone}`}>문자 보내기</a>
+      </div>
+      <p class="u450-f" style="--i:2">카톡 ID {c.kakaoId}</p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .u450 {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--bar-h, 0px) + 14px + env(safe-area-inset-bottom, 0px));
+    width: 0;
+    height: 0;
+    z-index: 40;
+  }
+  .u450-top {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ux-surface);
+    color: var(--ux-ink);
+    box-shadow:
+      0 0 0 1px var(--ux-line),
+      0 10px 22px -12px var(--ux-shadow-strong);
+    overflow: hidden;
+    transition:
+      transform 0.5s var(--ux-spring),
+      opacity 0.25s,
+      visibility 0s;
+  }
+  .u450-top:hover {
+    transform: translateY(-2px);
+  }
+  .u450-top:active {
+    transform: scale(0.92);
+  }
+  .u450-top > * {
+    grid-area: 1/1;
+  }
+  .u450-top svg.rg {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    transform: rotate(-90deg);
+  }
+  .u450-top .rg circle {
+    fill: none;
+    stroke-width: 2;
+  }
+  .u450-top .rg .tr {
+    stroke: var(--ux-line);
+  }
+  .u450-top .rg .pr {
+    stroke: var(--ux-accent);
+    stroke-linecap: round;
+    stroke-dasharray: 122.5;
+    stroke-dashoffset: calc(122.5 * (1 - var(--p, 0)));
+    transition: stroke-dashoffset var(--pd, 0.8s) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .u450-top svg.ar {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .u450-top.is-fly svg.ar {
+    animation: u450-fly 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  @keyframes u450-fly {
+    45% {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    46% {
+      transform: translateY(26px);
+      opacity: 0;
+    }
+  }
+  .u450-top.is-hide,
+  .u450.is-open .u450-top {
+    transform: translateY(10px) scale(0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.35s var(--ux-ease),
+      opacity 0.25s,
+      visibility 0s 0.35s;
+  }
+  .u450-fab {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+    background: var(--ux-accent);
+    box-shadow:
+      0 14px 28px -14px var(--ux-accent),
+      0 0 0 0 var(--ux-line);
+    overflow: hidden;
+    transition:
+      width 0.6s var(--ux-spring),
+      height 0.6s var(--ux-spring),
+      border-radius 0.45s var(--ux-ease),
+      background 0.18s,
+      box-shadow 0.35s;
+  }
+  .u450.is-open .u450-fab {
+    width: 260px;
+    height: 232px;
+    border-radius: 20px;
+    background: var(--ux-surface);
+    box-shadow:
+      0 26px 50px -22px var(--ux-shadow-strong),
+      0 0 0 1px var(--ux-line-2);
+  }
+  .u450-open {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: none;
+    color: var(--ux-accent-ink);
+    transition:
+      opacity 0.2s,
+      transform 0.45s var(--ux-spring),
+      visibility 0s;
+  }
+  .u450-open:hover svg {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .u450-open:active {
+    transform: scale(0.9);
+  }
+  .u450-open svg {
+    width: 26px;
+    height: 26px;
+    transition: transform 0.4s var(--ux-spring);
+  }
+  .u450-open svg path {
+    fill: currentColor;
+  }
+  .u450-open svg circle {
+    fill: var(--ux-accent);
+  }
+  .u450.is-open .u450-open {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+    visibility: hidden;
+    transition:
+      opacity 0.15s,
+      transform 0.3s var(--ux-ease),
+      visibility 0s 0.3s;
+  }
+  .u450 button:focus-visible,
+  .u450 a:focus-visible {
+    outline: 2px solid var(--ux-accent);
+    outline-offset: 2px;
+  }
+  .u450-p {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    height: 232px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s,
+      visibility 0s 0.15s;
+  }
+  .u450.is-open .u450-p {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.25s 0.12s,
+      visibility 0s;
+  }
+  .u450-p > * {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.2s,
+      transform 0.4s var(--ux-spring);
+  }
+  .u450.is-open .u450-p > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.16s + var(--i) * 50ms);
+  }
+  .u450-hd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .u450-hd div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .u450-hd b {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .u450-hd span {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ux-ink-3);
+  }
+  .u450-x {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-self: flex-start;
+    margin: -4px -4px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--ux-ink-3);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .u450-x:hover {
+    background: var(--ux-surface-2);
+    color: var(--ux-ink);
+  }
+  .u450-x svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .u450-msgs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .u450-bb {
+    display: block;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 4px 14px 14px 14px;
+    background: var(--ux-surface-2);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ux-ink);
+    text-decoration: none;
+  }
+  .u450-bb.is-me {
+    background: var(--ux-accent);
+    color: var(--ux-accent-ink);
+  }
+  .u450-f {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ux-ink-3);
+  }
+  @media (min-width: 900px) {
+    .u450 {
+      right: 28px;
+      bottom: 28px;
+    }
+    .u450-fab {
+      display: block;
+    }
+    .u450-top {
+      right: 6px;
+      bottom: 68px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.u450').forEach((root) => {
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = root.querySelector<HTMLButtonElement>('.u450-top')!;
+    const fab = root.querySelector<HTMLElement>('.u450-fab')!;
+    const ob = root.querySelector<HTMLButtonElement>('.u450-open')!;
+    const p = root.querySelector<HTMLElement>('.u450-p')!;
+    const x = root.querySelector<HTMLButtonElement>('.u450-x')!;
+    const uid = 'u450' + Math.random().toString(36).slice(2, 7);
+    p.id = uid;
+    ob.setAttribute('aria-controls', uid);
+    p.inert = true;
+    // 읽은 만큼의 링: 페이지 스크롤 비율을 그대로 따라갑니다
+    function setP(v: number, ms: number) {
+      top.style.setProperty('--pd', ms + 'ms');
+      top.style.setProperty('--p', v.toFixed(3));
+    }
+    let raf = 0;
+    function onScroll() {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setP(max > 0 ? Math.min(1, window.scrollY / max) : 0, 160);
+      top.classList.toggle('is-hide', window.scrollY < 640);
+    }
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!raf) raf = requestAnimationFrame(onScroll);
+      },
+      { passive: true },
+    );
+    onScroll();
+    // 맨 위로: 화살표가 위로 튀어 오르고, 올라가는 동안 링이 풀린 뒤 맨 위에서는 버튼이 숨습니다
+    top.addEventListener('click', () => {
+      top.classList.remove('is-fly');
+      void top.offsetWidth;
+      top.classList.add('is-fly');
+      window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+    });
+    function open() {
+      root.classList.add('is-open');
+      ob.setAttribute('aria-expanded', 'true');
+      p.inert = false;
+      setTimeout(
+        () => {
+          if (root.classList.contains('is-open')) x.focus({ preventScroll: true });
+        },
+        rm ? 0 : 320,
+      );
+    }
+    function close(refocus: boolean) {
+      if (!root.classList.contains('is-open')) return;
+      root.classList.remove('is-open');
+      ob.setAttribute('aria-expanded', 'false');
+      p.inert = true;
+      if (refocus) ob.focus({ preventScroll: true });
+    }
+    ob.addEventListener('click', open);
+    x.addEventListener('click', () => close(true));
+    p.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        close(true);
+      }
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!fab.contains(e.target as Node)) close(false);
+    });
+  });
+</script>

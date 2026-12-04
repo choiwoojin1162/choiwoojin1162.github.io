@@ -1,0 +1,25 @@
+---
+// 공용 푸터
+import { siteConfig } from '../data/site';
+
+interface Props {
+  homeHref: string;
+  booksHref: string;
+}
+
+const { homeHref, booksHref } = Astro.props;
+---
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>
+      {siteConfig.brandName} · {siteConfig.contact.mode}<br />
+      {siteConfig.affiliation}
+    </p>
+    <nav aria-label="바닥글 메뉴">
+      <a href={homeHref}>과외 안내</a>
+      <a href={booksHref}>교재 『생각의 정리』</a>
+      <a class="ext" href={siteConfig.kimstudyProfileUrl} target="_blank" rel="noopener noreferrer">김과외 프로필</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,265 @@
+---
+// Lucian UX/UI Prompt #446 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#446
+// 별점 요약: 평균이 0부터 세어 올라가고, 별이 왼쪽부터 채워지며, 막대가 차례로 차오른다.
+// 이식 메모: 별점 분포(5~1점) 줄을 김과외 평가 항목 4개(전문성 · 강의력 · 준비성 · 시간 준수) 줄로 바꿈.
+// 호박색 대신 잉크색, 고정 크기 카드 대신 폭에 맞춰 늘어남. 줄과 별은 site.ts 값으로 서버에서 그린다.
+interface Category {
+  label: string;
+  score: string;
+}
+interface Props {
+  score: string;
+  caption: string;
+  categories: Category[];
+}
+const { score, caption, categories } = Astro.props;
+const avg = Number(score);
+const STAR = 'M9 1.3l2.3 4.8 5.2.7-3.8 3.6.9 5.2L9 13.1l-4.6 2.5.9-5.2L1.5 6.8l5.2-.7z';
+// 별: 18px 별 다섯 개를 3px 간격으로. 채움은 반 개 단위로 반올림해 잘라 보여 줍니다
+const half = Math.round(avg * 2) / 2;
+const whole = Math.floor(half);
+const cut = (101 - (whole * 20.75 + (half - whole) * 18)).toFixed(2);
+---
+
+<!-- Lucian UX/UI Prompt #446 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#446 -->
+<div class="ux u446" data-avg={score}>
+  <div class="u446-w">
+    <div class="u446-avg">
+      <span class="u446-n" aria-hidden="true">{score}</span>
+      <span class="u446-st" role="img" aria-label={`5점 만점에 ${score}점`} style={`--cut:${cut}px`}>
+        <svg class="bs" viewBox="0 0 101 18" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((k) => <path transform={`translate(${k * 20.75} 0)`} d={STAR} />)}
+        </svg>
+        <svg class="fl" viewBox="0 0 101 18" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((k) => <path transform={`translate(${k * 20.75} 0)`} d={STAR} />)}
+        </svg>
+      </span>
+      <span class="u446-dt">{caption}</span>
+    </div>
+    <ul class="u446-ls" aria-label="평가 항목별 점수">
+      {
+        categories.map((c, k) => (
+          <li class="u446-row" tabindex="0" aria-label={`${c.label} 5점 만점에 ${c.score}점`}>
+            <span aria-hidden="true">{c.label}</span>
+            <span class="u446-bar" aria-hidden="true">
+              <i style={`--k:${k};--p:${(Number(c.score) / 5).toFixed(3)}`} />
+            </span>
+            <span class="u446-v" aria-hidden="true">
+              <b>{c.score}</b>
+              <em>{Number(c.score) === 5 ? '만점' : `${c.score}/5`}</em>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style is:global>
+  .u446 {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    --am: var(--ux-ink);
+  }
+  .u446-w {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+  }
+  .u446-avg {
+    flex: none;
+    width: 110px;
+  }
+  .u446-n {
+    display: block;
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ux-ink);
+  }
+  .u446-st {
+    position: relative;
+    display: block;
+    width: 101px;
+    height: 18px;
+    margin-top: 10px;
+  }
+  .u446-st svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 101px;
+    height: 18px;
+  }
+  .u446-st .bs path {
+    fill: var(--ux-surface-3);
+  }
+  .u446-st .fl path {
+    fill: var(--am);
+  }
+  .u446.is-js .u446-st .fl {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s;
+  }
+  .u446.is-js.is-in .u446-st .fl,
+  .u446-st .fl {
+    clip-path: inset(0 var(--cut) 0 0);
+  }
+  .u446.is-js:not(.is-in) .u446-st .fl {
+    clip-path: inset(0 100% 0 0);
+  }
+  .u446-dt {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ux-ink-3);
+  }
+  .u446-ls {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+  }
+  .u446-row {
+    display: grid;
+    grid-template-columns: 58px 1fr 34px;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    padding: 0 4px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ux-ink-2);
+    outline: none;
+    transition:
+      opacity 0.25s,
+      background 0.2s;
+  }
+  .u446-row > span:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .u446-bar {
+    position: relative;
+    height: 6px;
+    border-radius: 0;
+    background: var(--ux-surface-3);
+    overflow: hidden;
+  }
+  .u446-bar i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--am);
+    transform: scaleX(var(--p));
+    transform-origin: left;
+  }
+  .u446.is-js .u446-bar i {
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ux-spring);
+    transition-delay: calc(0.25s + var(--k) * 90ms);
+  }
+  .u446.is-js.is-in .u446-bar i {
+    transform: scaleX(var(--p));
+  }
+  .u446-v {
+    position: relative;
+    display: grid;
+    justify-items: end;
+    height: 16px;
+    overflow: hidden;
+  }
+  .u446-v b,
+  .u446-v em {
+    grid-area: 1/1;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px;
+    transition:
+      opacity 0.2s,
+      transform 0.35s var(--ux-spring);
+  }
+  .u446-v em {
+    opacity: 0;
+    transform: translateY(12px);
+    font-weight: 650;
+    color: var(--ux-ink);
+  }
+  .u446-ls.is-hov .u446-row {
+    opacity: 0.38;
+  }
+  .u446-ls.is-hov .u446-row.is-on {
+    opacity: 1;
+    background: var(--ux-surface-2);
+  }
+  .u446-row.is-on .u446-v b {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  .u446-row.is-on .u446-v em {
+    opacity: 1;
+    transform: none;
+  }
+  .u446-row:focus-visible {
+    box-shadow: 0 0 0 2px var(--ux-accent);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.u446').forEach((root) => {
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AVG = Number(root.dataset.avg || '0');
+    const num = root.querySelector<HTMLElement>('.u446-n')!;
+    const ls = root.querySelector<HTMLElement>('.u446-ls')!;
+    const rows = Array.from(ls.children) as HTMLElement[];
+    root.classList.add('is-js');
+    function on(r: HTMLElement | null) {
+      rows.forEach((x) => x.classList.toggle('is-on', x === r));
+      ls.classList.toggle('is-hov', !!r);
+    }
+    rows.forEach((r) => {
+      r.addEventListener('pointerenter', () => on(r));
+      r.addEventListener('focus', () => on(r));
+      r.addEventListener('blur', () => on(null));
+    });
+    ls.addEventListener('pointerleave', () => on(null));
+    // 화면에 들어오면 숫자가 세어 올라가고 별과 막대가 찹니다
+    function play() {
+      root.classList.add('is-in');
+      if (rm) {
+        num.textContent = AVG.toFixed(1);
+        return;
+      }
+      const t0 = performance.now();
+      const dur = 1000;
+      (function step(t: number) {
+        if (!root.isConnected) return;
+        const k = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - k, 3);
+        num.textContent = (AVG * e).toFixed(1);
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            play();
+          }
+        },
+        { threshold: 0.4 },
+      );
+      io.observe(root);
+    } else play();
+  });
+</script>

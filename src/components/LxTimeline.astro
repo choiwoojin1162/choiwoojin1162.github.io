@@ -1,0 +1,201 @@
+---
+// Lucian UX/UI Prompt #370 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#370
+// 선이 지나가며 켜지는 연혁: 스크롤을 내리면 세로선이 위에서부터 채워지고, 선 끝이 닿는 항목마다 점이 켜지며 글이 미끄러져 들어온다.
+// 이식 메모: 카드 안쪽 스크롤 대신 페이지 스크롤을 따라감. 긴 본문을 싣기 위해 가운데 선 · 좌우 교차 배치를
+// 왼쪽 선 · 오른쪽 한 줄 배치로 바꿈. 선 굵기 3px → 2px, 빛 번짐(글로우)과 그라디언트는 뺌. JS가 없으면 모두 켜진 상태로 보인다.
+interface Event {
+  tag: string;
+  year: string;
+  title: string;
+  body: string;
+}
+interface Props {
+  items: Event[];
+  label: string;
+}
+const { items, label } = Astro.props;
+---
+
+<!-- Lucian UX/UI Prompt #370 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#370 -->
+<div class="ux u370">
+  <div class="u370-tl">
+    <span class="u370-ln" aria-hidden="true"><i></i></span>
+    <ol class="u370-ol" aria-label={label}>
+    {
+      items.map((e) => (
+        <li class="u370-ev">
+          <span class="u370-dot" aria-hidden="true" />
+          <div class="u370-cd">
+            <b>{e.tag}</b>
+            <em>{e.year}</em>
+            <span>{e.title}</span>
+            <p>{e.body}</p>
+          </div>
+        </li>
+      ))
+    }
+    </ol>
+  </div>
+</div>
+
+<style is:global>
+  .u370 {
+    position: relative;
+    /* 밀려 들어오기 전의 글(오른쪽 24px)이 가로 스크롤을 만들지 않도록 자른다 */
+    overflow: hidden;
+    padding: 0 0 0 6px;
+    margin-left: -6px;
+  }
+  .u370-tl {
+    position: relative;
+    padding: 6px 0 0;
+  }
+  .u370-ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .u370-ln {
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--ux-line);
+  }
+  .u370-ln i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ux-accent);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--p, 1));
+  }
+  .u370-ln i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--ux-accent-2);
+    transform: scaleY(calc(1 / max(var(--p, 1), 0.02)));
+  }
+  .u370-ev {
+    position: relative;
+    padding: 0 0 40px 40px;
+  }
+  .u370-ev:last-child {
+    padding-bottom: 12px;
+  }
+  .u370-dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ux-surface);
+    box-shadow: 0 0 0 2px var(--ux-line-2);
+    transition:
+      box-shadow 0.3s,
+      transform 0.45s var(--ux-spring),
+      background-color 0.3s;
+  }
+  .u370-cd {
+    transition:
+      opacity 0.4s,
+      transform 0.6s var(--ux-spring);
+  }
+  .u370.is-js .u370-cd {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  .u370:not(.is-js) .u370-dot,
+  .u370-ev.on .u370-dot {
+    background: var(--ux-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ux-accent) 25%, transparent);
+    transform: scale(1.15);
+  }
+  .u370.is-js .u370-ev.on .u370-cd {
+    opacity: 1;
+    transform: none;
+  }
+  .u370-cd b {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--ux-accent);
+  }
+  .u370-cd em {
+    margin-left: 10px;
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ux-ink-3);
+  }
+  .u370-cd span {
+    display: block;
+    margin-top: 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .u370-cd p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ux-ink-2);
+    max-width: 40em;
+  }
+  @media (min-width: 900px) {
+    .u370-ev {
+      padding: 0 0 56px 56px;
+    }
+    .u370-cd b {
+      font-size: 24px;
+    }
+    .u370-cd span {
+      font-size: 18px;
+    }
+    .u370-cd p {
+      font-size: 15.5px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.u370').forEach((root) => {
+    const ln = root.querySelector<HTMLElement>('.u370-ln')!;
+    const evs = Array.from(root.querySelectorAll<HTMLElement>('.u370-ev'));
+    // 모션 감소 설정이면 스크롤 연출 없이 연혁 전체를 처음부터 보여 줍니다
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('is-js');
+    let raf = 0;
+    // 선 끝은 화면 높이의 60% 지점을 따라가고, 끝이 지난 점은 켜집니다
+    function draw() {
+      raf = 0;
+      const r = ln.getBoundingClientRect();
+      const tip = window.innerHeight * 0.6 - r.top;
+      const h = r.height || 1;
+      const p = Math.max(0, Math.min(1, tip / h));
+      ln.style.setProperty('--p', p.toFixed(4));
+      evs.forEach((el) => {
+        el.classList.toggle('on', el.getBoundingClientRect().top - r.top + 18 <= tip);
+      });
+    }
+    function queue() {
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    requestAnimationFrame(draw);
+  });
+</script>

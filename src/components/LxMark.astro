@@ -1,0 +1,61 @@
+---
+// Lucian UX/UI Prompt #281 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#281
+// 형광펜이 지나가는 문장: 문장 속 핵심 구절(<mark>)에 형광펜이 왼쪽부터 차례로 그어진다. 긴 구절일수록 천천히 지나간다.
+// 이식 메모: 카드와 펜 색 고르기 · '다시 긋기' 버튼을 빼고 문장만 남김. 펜 색은 사진 배경의 회색 하나.
+// 화면에 들어올 때 한 번 긋는다. 쓰는 곳: class="ux u281" 인 제목 · 문단 안의 <mark>.
+// 이 컴포넌트는 스타일과 스크립트만 내보낸다 (페이지당 한 번).
+---
+
+<!-- Lucian UX/UI Prompt #281 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#281 -->
+<style is:global>
+  .u281 {
+    --u281-m: #8b9096;
+  }
+  .u281 mark {
+    color: inherit;
+    border-radius: 3px;
+    background-color: transparent;
+    background-image: linear-gradient(color-mix(in srgb, var(--u281-m) 45%, transparent), color-mix(in srgb, var(--u281-m) 45%, transparent));
+    background-repeat: no-repeat;
+    background-position: 0 72%;
+    background-size: 100% 62%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .u281.is-js mark {
+    background-size: 0% 62%;
+    transition: background-size var(--d, 0.6s) cubic-bezier(0.55, 0.1, 0.3, 1) var(--w, 0s);
+  }
+  .u281.is-js.is-on mark {
+    background-size: 100% 62%;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.u281').forEach((root) => {
+    const marks = Array.from(root.querySelectorAll<HTMLElement>('mark'));
+    // 구절 길이만큼 긋는 시간을 늘리고, 앞 구절이 끝나면 다음 구절을 시작합니다
+    let at = 0.25;
+    marks.forEach((m) => {
+      const d = Math.min(1.4, 0.25 + (m.textContent || '').length * 0.045);
+      m.style.setProperty('--d', d.toFixed(2) + 's');
+      m.style.setProperty('--w', at.toFixed(2) + 's');
+      at += d + 0.12;
+    });
+    root.classList.add('is-js');
+    const draw = () =>
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-on')));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            draw();
+          }
+        },
+        { threshold: 0.6 },
+      );
+      io.observe(root);
+    } else draw();
+  });
+</script>

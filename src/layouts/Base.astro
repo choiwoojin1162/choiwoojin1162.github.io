@@ -1,0 +1,58 @@
+---
+// 공용 문서 틀: head · 헤더 · 푸터 · 상담 다이얼로그 · 떠 있는 버튼
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConsultDialog from '../components/ConsultDialog.astro';
+import LxFloat from '../components/LxFloat.astro';
+
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd: Record<string, unknown>;
+  navLinks: NavLink[];
+}
+
+const { title, description, jsonLd, navLinks } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = base || '/';
+const booksHref = `${base}/books`;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F3F0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <!-- Pretendard Variable — SIL OFL 1.1 (jsDelivr) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <!-- Noto Serif KR — SIL OFL 1.1 (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body class="has-bar">
+    <SiteHeader homeHref={homeHref} links={navLinks} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter homeHref={homeHref} booksHref={booksHref} />
+    <ConsultDialog />
+    <LxFloat />
+  </body>
+</html>
