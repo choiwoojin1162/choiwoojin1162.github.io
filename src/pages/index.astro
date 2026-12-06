@@ -61,11 +61,9 @@ const withMath = (text: string) =>
     .map((part, i) => (i % 2 === 1 ? renderMath(part) : esc(part)))
     .join('');
 
-// 후기: 대표 1건 + 2건을 먼저 보이고 나머지는 펼쳐 본다 (닉네임은 싣지 않는다)
+// 후기: 대표 1건 + 2건을 먼저 보이고, 나머지는 같은 목록 안에서 이어서 펼친다 (닉네임은 싣지 않는다)
 const leadReview = reviews.find((r) => r.result.startsWith('수업 4회')) ?? reviews[0];
 const restReviews = reviews.filter((r) => r !== leadReview);
-const pairReviews = restReviews.slice(0, 2);
-const moreReviews = restReviews.slice(2);
 
 const samplePages = [
   { src: img('book-sample-preface.jpg'), title: '저자의 말', sub: '왜 이렇게 썼는지', width: 909, height: 1287 },
@@ -220,7 +218,7 @@ const jsonLd: Record<string, unknown> = {
     <section class="block" id="results" aria-labelledby="results-title">
       <p class="label">성과 · 후기</p>
       <div class="body">
-        <h2 id="results-title">김과외 인증 후기 {reviewSummary.count}, 네 항목 모두 {reviewSummary.score}입니다.</h2>
+        <h2 id="results-title">김과외 인증 후기, 전 항목 만점입니다.</h2>
         <div style="margin-top:28px">
           <LxRating
             score={reviewSummary.score}
@@ -229,7 +227,7 @@ const jsonLd: Record<string, unknown> = {
           />
         </div>
 
-        <h3 class="sub-h wide">대표 성과 네 건</h3>
+        <h3 class="sub-h wide">대표 성과</h3>
         <ul class="rows cases wide">
           {
             proofCases.map((p) => (
@@ -253,10 +251,10 @@ const jsonLd: Record<string, unknown> = {
           <blockquote>{leadReview.content}</blockquote>
         </article>
 
-        <div class="rv-list right">
+        <div class="rv-list right" id="rv-list">
           {
-            pairReviews.map((r) => (
-              <article class="rv">
+            restReviews.map((r, i) => (
+              <article class={i >= 2 ? 'rv rv-extra' : 'rv'}>
                 <p class="who">{r.who} · {r.date}</p>
                 <p class="result">{r.result}</p>
                 <blockquote>{r.content}</blockquote>
@@ -265,25 +263,17 @@ const jsonLd: Record<string, unknown> = {
           }
         </div>
 
-        <details class="rv-more right">
-          <summary>나머지 후기 {moreReviews.length}건 펼쳐 보기</summary>
-          <div class="rv-list">
-            {
-              moreReviews.map((r) => (
-                <article class="rv">
-                  <p class="who">{r.who} · {r.date}</p>
-                  <p class="result">{r.result}</p>
-                  <blockquote>{r.content}</blockquote>
-                </article>
-              ))
-            }
-          </div>
-        </details>
+        <button type="button" class="rv-toggle right" id="rv-open" aria-controls="rv-list" aria-expanded="true" hidden>
+          나머지 후기 펼쳐 보기
+        </button>
 
         <p class="rv-src right">
           후기는 김과외에 등록된 문구 그대로이며, “...”는 원문의 생략 표시입니다.
           <a class="ext" href={siteConfig.kimstudyProfileUrl} target="_blank" rel="noopener noreferrer">김과외 프로필에서 전체 보기</a>
         </p>
+        <button type="button" class="rv-toggle rv-close right" id="rv-close" aria-controls="rv-list" hidden>
+          후기 접기
+        </button>
       </div>
     </section>
 
@@ -521,3 +511,31 @@ const jsonLd: Record<string, unknown> = {
     </div>
   </section>
 </Base>
+
+<script>
+  // 후기 펼치기/접기: JS가 없으면 모든 후기가 그대로 보인다
+  const list = document.getElementById('rv-list');
+  const openBtn = document.getElementById('rv-open');
+  const closeBtn = document.getElementById('rv-close');
+  if (list && openBtn && closeBtn) {
+    const extras = Array.from(list.querySelectorAll<HTMLElement>('.rv-extra'));
+    const set = (open: boolean) => {
+      extras.forEach((el) => (el.hidden = !open));
+      openBtn.hidden = open;
+      closeBtn.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      closeBtn.setAttribute('aria-expanded', String(open));
+    };
+    set(false);
+    openBtn.addEventListener('click', () => {
+      set(true);
+      extras[0]?.setAttribute('tabindex', '-1');
+      extras[0]?.focus({ preventScroll: true });
+    });
+    closeBtn.addEventListener('click', () => {
+      set(false);
+      openBtn.focus({ preventScroll: true });
+      openBtn.scrollIntoView({ block: 'center' });
+    });
+  }
+</script>

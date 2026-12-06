@@ -601,6 +601,39 @@ h3 {
   margin-top: 32px;
   font-size: 13px;
 }
+.rv-toggle {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 34px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.rv-toggle[hidden] {
+  display: none;
+}
+.rv-toggle::after {
+  content: '+';
+  font-family: var(--serif);
+  color: var(--ink-2);
+}
+.rv-close::after {
+  content: '−';
+}
+.rv-close {
+  margin-top: 20px;
+}
+.rv-extra[hidden] {
+  display: none;
+}
 
 /* ───────── lesson · tuition ───────── */
 .two {

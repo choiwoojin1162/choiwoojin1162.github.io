@@ -1,11 +1,12 @@
 ---
 // Lucian UX/UI Prompt #426 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#426
 // 숫자 통계: 화면에 들어오면 숫자 자리마다 주행 거리계처럼 굴러가 멈춘다.
-// 이식 메모: 카드(둥근 면 · 그림자)를 걷어 내고 얇은 선으로만 나눔, 4칸 · 왼쪽 정렬 · 세리프 숫자, 색은 사이트 팔레트.
+// 이식 메모: 카드(둥근 면 · 그림자)를 걷어 내고 얇은 선으로만 나눔, 2칸 · 왼쪽 정렬 · 세리프 숫자, 색은 사이트 팔레트.
 interface Stat {
   value: string;
   label: string;
   sub?: string;
+  sub2?: string;
 }
 interface Props {
   items: Stat[];
@@ -22,6 +23,7 @@ const { items } = Astro.props;
           <span class="u426-n">{s.value}</span>
           <small>{s.label}</small>
           {s.sub && <em>{s.sub}</em>}
+          {s.sub2 && <em>{s.sub2}</em>}
         </li>
       ))
     }
@@ -119,7 +121,7 @@ const { items } = Astro.props;
       --u426-h: 60px;
     }
     .u426-cd {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
     .u426-c {
       padding: 28px 20px 28px 0;
